@@ -1,18 +1,16 @@
 import com.codeborne.selenide.Configuration;
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.chrome.ChromeOptions;
 
+import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
 public class TestsAutomationPracticeForm {
 
-   // @BeforeAll
-   // static void setUp(){
-    //    ChromeOptions = new ChromeOptions();
-    //    options.addArguments ("--load-extention=")
- //   }
+
 
     @Test
     void successfulInputForm (){
@@ -22,10 +20,95 @@ public class TestsAutomationPracticeForm {
         $("#userEmail").setValue("njun@mail.ru");
         $("#gender-radio-2").selectRadio("Female");
         $("#userNumber").setValue("1111111111");
-        $("#dateOfBirthInput").setValue("28 Nov 1987");
-        $("#subjectsInput").setValue("biology");
-       // $("[data-testid=welcome-message]").shouldBe(text(msg));
+        $("#dateOfBirthInput").click();
+        $(".react-datepicker__month-select").selectOption(2);
+        $(".react-datepicker__year-select").selectOption("1987");
+        $(".react-datepicker__day--022").click();
+        $("#subjectsInput").setValue("biology").pressEnter();
+        $("#hobbies-checkbox-1").setSelected(true);
+        $("#uploadPicture").uploadFromClasspath("image_1.jpg");
+        $("#currentAddress").setValue("currentAddress");
+        $("#react-select-3-input").setValue("NCR").pressEnter();
+        $("#react-select-4-input").setValue("Delhi").pressEnter();
+        $("#submit").click();
+        $("#example-modal-sizes-title-lg").shouldBe(text("Thanks for submitting the form"));
+        $(".table-striped").shouldHave(
+                text("Student Name"), text("Юлия Михайлова"),
+                text("Student Email"),text("njun@mail.ru"),
+                text("Gender"),text("Female"),
+                text("Date of Birth"),text("22 March,1987"),
+                text("Mobile"),text("1111111111"),
+                text("Subjects"),text("Biology"),
+                text("Hobbies"),text("Sports"),
+                text("Picture"),text("image_1.jpg"),
+                text("Address"),text("currentAddress"),
+                text("State and City"),text("NCR Delhi")
+        );
 
+
+
+        closeWebDriver();
+    }
+    @Test
+    void noMobileInputForm (){
+        open("https://demoqa.com/automation-practice-form");
+        $("#firstName").setValue("Юлия");
+        $("#lastName").setValue("Михайлова");
+        $("#userEmail").setValue("njun@mail.ru");
+        $("#gender-radio-2").selectRadio("Female");
+        $("#dateOfBirthInput").click();
+        $(".react-datepicker__month-select").selectOption(2);
+        $(".react-datepicker__year-select").selectOption("1987");
+        $(".react-datepicker__day--016").click();
+        $("#submit").scrollTo().click();
+        $("#example-modal-sizes-title-lg").shouldNot(exist);
+        closeWebDriver();
+    }
+    @Test
+    void noFirstNameInputForm (){
+        open("https://demoqa.com/automation-practice-form");
+        $("#lastName").setValue("Михайлова");
+        $("#userEmail").setValue("njun@mail.ru");
+        $("#userNumber").setValue("1111111111");
+        $("#gender-radio-2").selectRadio("Female");
+        $("#dateOfBirthInput").click();
+        $(".react-datepicker__month-select").selectOption(2);
+        $(".react-datepicker__year-select").selectOption("1987");
+        $(".react-datepicker__day--016").click();
+        $("#submit").scrollTo().click();
+        $("#example-modal-sizes-title-lg").shouldNot(exist);
+        closeWebDriver();
+    }
+    @Test
+    void noDomainMailInputForm (){
+        open("https://demoqa.com/automation-practice-form");
+        $("#firstName").setValue("Юлия");
+        $("#lastName").setValue("Михайлова");
+        $("#userEmail").setValue("njun@mail.");
+        $("#userNumber").setValue("1111111111");
+        $("#gender-radio-2").selectRadio("Female");
+        $("#dateOfBirthInput").click();
+        $(".react-datepicker__month-select").selectOption(2);
+        $(".react-datepicker__year-select").selectOption("1987");
+        $(".react-datepicker__day--016").click();
+        $("#submit").scrollTo().click();
+        $("#example-modal-sizes-title-lg").shouldNot(exist);
+        closeWebDriver();
+    }
+    @Test
+    void requiredFildsOnlyInputForm (){
+        open("https://demoqa.com/automation-practice-form");
+        $("#firstName").setValue("Юлия");
+        $("#lastName").setValue("Михайлова");
+        $("#userEmail").setValue("njun@mail.ru");
+        $("#userNumber").setValue("1111111111");
+        $("#gender-radio-2").selectRadio("Female");
+        $("#dateOfBirthInput").click();
+        $(".react-datepicker__month-select").selectOption(2);
+        $(".react-datepicker__year-select").selectOption("1987");
+        $(".react-datepicker__day--016").click();
+        $("#submit").scrollTo().click();
+        $("#example-modal-sizes-title-lg").shouldBe(text("Thanks for submitting the form"));
         closeWebDriver();
     }
 }
