@@ -8,7 +8,7 @@ import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
-public class TestsAutomationPracticeForm {
+public class TestsAutomationPracticeForm extends BaseTest {
 
 
 
@@ -44,10 +44,6 @@ public class TestsAutomationPracticeForm {
                 text("Address"),text("currentAddress"),
                 text("State and City"),text("NCR Delhi")
         );
-
-
-
-        closeWebDriver();
     }
     @Test
     void noMobileInputForm (){
@@ -62,7 +58,7 @@ public class TestsAutomationPracticeForm {
         $(".react-datepicker__day--016").click();
         $("#submit").scrollTo().click();
         $("#example-modal-sizes-title-lg").shouldNot(exist);
-        closeWebDriver();
+
     }
     @Test
     void noFirstNameInputForm (){
@@ -77,7 +73,7 @@ public class TestsAutomationPracticeForm {
         $(".react-datepicker__day--016").click();
         $("#submit").scrollTo().click();
         $("#example-modal-sizes-title-lg").shouldNot(exist);
-        closeWebDriver();
+
     }
     @Test
     void noDomainMailInputForm (){
@@ -93,7 +89,7 @@ public class TestsAutomationPracticeForm {
         $(".react-datepicker__day--016").click();
         $("#submit").scrollTo().click();
         $("#example-modal-sizes-title-lg").shouldNot(exist);
-        closeWebDriver();
+
     }
     @Test
     void requiredFildsOnlyInputForm (){
@@ -109,6 +105,6 @@ public class TestsAutomationPracticeForm {
         $(".react-datepicker__day--016").click();
         $("#submit").scrollTo().click();
         $("#example-modal-sizes-title-lg").shouldBe(text("Thanks for submitting the form"));
-        closeWebDriver();
+
     }
 }

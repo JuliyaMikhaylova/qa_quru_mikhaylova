@@ -4,7 +4,7 @@ import static com.codeborne.selenide.Condition.exist;
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.*;
 
-public class TestTextBox {
+public class TestTextBox extends BaseTest {
 
         @Test
         void successfulInputUserName (){
@@ -12,7 +12,7 @@ public class TestTextBox {
             $("#userName").setValue("Юлия Михайлова");
             $("#submit").scrollTo().click();
             $("#name").shouldBe(text("Name:Юлия Михайлова"));
-            closeWebDriver();
+
 
 }
     @Test
@@ -21,7 +21,7 @@ public class TestTextBox {
         $("#userEmail").setValue("njun@mail.ru");
         $("#submit").scrollTo().click();
         $("#name").shouldNot(exist);
-        closeWebDriver();
+
 
     }
 
