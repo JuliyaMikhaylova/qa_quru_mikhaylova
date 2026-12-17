@@ -32,18 +32,16 @@ public class TestsAutomationPracticeForm extends BaseTest {
         $("#react-select-4-input").setValue("Delhi").pressEnter();
         $("#submit").click();
         $("#example-modal-sizes-title-lg").shouldBe(text("Thanks for submitting the form"));
-        $(".table-striped").shouldHave(
-                text("Student Name"), text("Юлия Михайлова"),
-                text("Student Email"),text("njun@mail.ru"),
-                text("Gender"),text("Female"),
-                text("Date of Birth"),text("22 March,1987"),
-                text("Mobile"),text("1111111111"),
-                text("Subjects"),text("Biology"),
-                text("Hobbies"),text("Sports"),
-                text("Picture"),text("image_1.jpg"),
-                text("Address"),text("currentAddress"),
-                text("State and City"),text("NCR Delhi")
-        );
+        $(".table-striped").shouldHave(text("Student Name"), text("Юлия Михайлова"));
+        $(".table-striped").shouldHave( text("Student Email"),text("njun@mail.ru"));
+        $(".table-striped").shouldHave(text("Gender"),text("Female"));
+        $(".table-striped").shouldHave( text("Date of Birth"),text("22 March,1987"));
+        $(".table-striped").shouldHave(text("Mobile"),text("1111111111"));
+        $(".table-striped").shouldHave( text("Subjects"),text("Biology"));
+        $(".table-striped").shouldHave(  text("Hobbies"),text("Sports"));
+        $(".table-striped").shouldHave(text("Picture"),text("image_1.jpg"));
+        $(".table-striped").shouldHave( text("Address"),text("currentAddress"));
+        $(".table-striped").shouldHave(text("State and City"),text("NCR Delhi")  );
     }
     @Test
     void noMobileInputForm (){
