@@ -8,7 +8,7 @@ public class TestTextBox extends BaseTest {
 
         @Test
         void successfulInputUserName (){
-            open("https://demoqa.com/text-box");
+            open("/text-box");
             $("#userName").setValue("Юлия Михайлова");
             $("#submit").scrollTo().click();
             $("#name").shouldBe(text("Name:Юлия Михайлова"));
@@ -17,7 +17,7 @@ public class TestTextBox extends BaseTest {
 }
     @Test
     void noInputUserName (){
-        open("https://demoqa.com/text-box");
+        open("/text-box");
         $("#userEmail").setValue("njun@mail.ru");
         $("#submit").scrollTo().click();
         $("#name").shouldNot(exist);

@@ -14,7 +14,7 @@ public class TestsAutomationPracticeForm extends BaseTest {
 
     @Test
     void successfulInputForm (){
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#firstName").setValue("Юлия");
         $("#lastName").setValue("Михайлова");
         $("#userEmail").setValue("njun@mail.ru");
@@ -45,7 +45,7 @@ public class TestsAutomationPracticeForm extends BaseTest {
     }
     @Test
     void noMobileInputForm (){
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#firstName").setValue("Юлия");
         $("#lastName").setValue("Михайлова");
         $("#userEmail").setValue("njun@mail.ru");
@@ -60,7 +60,7 @@ public class TestsAutomationPracticeForm extends BaseTest {
     }
     @Test
     void noFirstNameInputForm (){
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#lastName").setValue("Михайлова");
         $("#userEmail").setValue("njun@mail.ru");
         $("#userNumber").setValue("1111111111");
@@ -75,7 +75,7 @@ public class TestsAutomationPracticeForm extends BaseTest {
     }
     @Test
     void noDomainMailInputForm (){
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#firstName").setValue("Юлия");
         $("#lastName").setValue("Михайлова");
         $("#userEmail").setValue("njun@mail.");
@@ -91,7 +91,7 @@ public class TestsAutomationPracticeForm extends BaseTest {
     }
     @Test
     void requiredFildsOnlyInputForm (){
-        open("https://demoqa.com/automation-practice-form");
+        open("/automation-practice-form");
         $("#firstName").setValue("Юлия");
         $("#lastName").setValue("Михайлова");
         $("#userEmail").setValue("njun@mail.ru");
